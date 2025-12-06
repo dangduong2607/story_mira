@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dawnbreaker Chronicle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --canopy-green: #1a3b2d;
+            --fungal-glow: #6bff8d;
+            --skyveil-grey: #3c4a5c;
+            --rust-red: #c44d34;
+            --biolight-blue: #4db5ff;
+            --dark-bg: #0a0f14;
+            --text-light: #e8f1f5;
+            --old-world-gold: #d4af37;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(26, 59, 45, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(59, 76, 92, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 15, 20, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--canopy-green);
+            padding: 15px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--fungal-glow);
+        }
+        
+        .logo i {
+            color: var(--old-world-gold);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--fungal-glow);
+            background-color: rgba(26, 59, 45, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10, 15, 20, 0.9), rgba(26, 59, 45, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            z-index: -1;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            text-shadow: 0 0 15px rgba(107, 255, 141, 0.5);
+            animation: pulse 4s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { text-shadow: 0 0 15px rgba(107, 255, 141, 0.5); }
+            100% { text-shadow: 0 0 25px rgba(107, 255, 141, 0.8), 0 0 35px rgba(107, 255, 141, 0.4); }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            color: var(--biolight-blue);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--fungal-glow);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-20px) translateX(-50%);}
+            60% {transform: translateY(-10px) translateX(-50%);}
+        }
+        
+        /* Story Sections */
+        .story-section {
+            padding: 100px 20px;
+            border-bottom: 1px solid rgba(59, 76, 92, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--old-world-gold);
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--old-world-gold), transparent);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .text-content {
+            flex: 1;
+            min-width: 300px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: rgba(26, 59, 45, 0.2);
+            border-left: 4px solid var(--rust-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .image-content {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--skyveil-grey);
+            position: relative;
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .image-content:hover .story-image {
+            transform: scale(1.05);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(10, 15, 20, 0.8);
+            padding: 10px;
+            font-style: italic;
+            color: var(--biolight-blue);
+            text-align: center;
+        }
+        
+        /* Interactive Elements */
+        .interactive-box {
+            background-color: rgba(59, 76, 92, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 900px;
+            border: 1px solid var(--skyveil-grey);
+            box-shadow: 0 0 20px rgba(77, 181, 255, 0.1);
+        }
+        
+        .interactive-title {
+            color: var(--fungal-glow);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .snowglobe {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle at 30% 30%, #fff, #e6f7ff);
+            border-radius: 50%;
+            margin: 30px auto;
+            position: relative;
+            box-shadow: 
+                inset 0 0 50px rgba(255, 255, 255, 0.7),
+                0 0 30px rgba(77, 181, 255, 0.5);
+            cursor: pointer;
+            overflow: hidden;
+            border: 10px solid var(--old-world-gold);
+        }
+        
+        .snowglobe-base {
+            width: 150px;
+            height: 30px;
+            background-color: #8b4513;
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .snowglobe-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tree {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 50px solid #1a3b2d;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tree:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 40px solid #2a5c3d;
+            top: 10px;
+            left: -20px;
+        }
+        
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 1;
+        }
+        
+        .button-choice {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 15px 30px;
+            background-color: var(--canopy-green);
+            color: var(--text-light);
+            border: 2px solid var(--fungal-glow);
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .button-choice:hover {
+            background-color: var(--fungal-glow);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(107, 255, 141, 0.7);
+        }
+        
+        .result-box {
+            background-color: rgba(26, 59, 45, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+            border: 1px solid transparent;
+            display: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(10, 15, 20, 0.95);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--canopy-green);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--old-world-gold);
+            margin-bottom: 30px;
+            line-height: 1.6;
+            border-left: 4px solid var(--rust-red);
+            padding-left: 20px;
+        }
+        
+        .copyright {
+            color: var(--skyveil-grey);
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+                padding: 0 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .text-content, .image-content {
+                min-width: 100%;
+            }
+        }
+        
+        /* Dark Mode Transition */
+        .dark-mode {
+            background-color: #000;
+            transition: background-color 3s ease;
+        }
+        
+        .sun-beam {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 0;
+            background: linear-gradient(to bottom, rgba(255, 255, 200, 0.9), rgba(255, 255, 100, 0.3));
+            box-shadow: 0 0 30px 10px rgba(255, 255, 200, 0.7);
+            z-index: 10000;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>The Dawnbreaker Chronicle</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#beginning" class="active">Beginning</a></li>
+                    <li><a href="#canopy">The Canopy</a></li>
+                    <li><a href="#journey">The Journey</a></li>
+                    <li><a href="#heart">The Heart</a></li>
+                    <li><a href="#choice">The Choice</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <h1 class="hero-title">THE DAWNBREAKER CHRONICLE</h1>
+        <p class="hero-subtitle">In a world shrouded by perpetual twilight, a young scavenger discovers a secret that could either save her people or plunge them into eternal darkness. This is the story of Mira and the choice that would change everything.</p>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <section id="beginning" class="story-section">
+        <div class="container">
+            <h2 class="section-title">The Last Sun</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p>The last time anyone saw the sun, Mira was six years old. She remembered it as a hazy, warm coin behind the perpetual green-grey clouds of the Skyveil.</p>
+                    <p>Now, at sixteen, her world was a symphony of dripping water, rusting metal, and the soft, bioluminescent glow of the fungal forests that covered the ruins of the old world.</p>
+                    <p>While others scavenged for Old World tech—precious transistors, intact data-slates—Mira scavenged for stories. Waterlogged paperbacks, cracked ceramic mugs with faded slogans, and her greatest find: a plastic snow globe containing a tiny, perfect evergreen tree.</p>
+                    <p>She'd shake it and watch the storm, wondering if the white stuff—"snow," a fragment of text called it—was cold or warm.</p>
+                </div>
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Skyveil landscape with bioluminescent fungi" class="story-image">
+                    <div class="image-caption">The Skyveil - A perpetual green-grey cloud covering the world</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="canopy" class="story-section">
+        <div class="container">
+            <h2 class="section-title">Life in the Canopy</h2>
+            <div class="content-wrapper">
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1476820865390-c52aeebb9891?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Canopy village with platforms and ziplines" class="story-image">
+                    <div class="image-caption">The Canopy - Network of platforms strung between ancient skyscrapers</div>
+                </div>
+                <div class="text-content">
+                    <p>Her people lived in the Canopy, a network of platforms and zip-lines strung between the colossal, fungus-coated skeletons of ancient skyscrapers.</p>
+                    <p>They were Scavengers, descending daily into the dark, root-choked "Floor" to dig for Old World tech—anything to trade for algae-cakes and filtered water.</p>
+                    <p>Mira's latest obsession was a phrase she'd found etched inside a rusted locker: <strong>"Project Dawnbreaker. If you can hear this, find the Heart of the City. It's not dead, only sleeping."</strong></p>
+                    <p>The elders said the "Heart of the City" was a myth, a fool's errand that had claimed dozens of lives. The City was a corpse, they said, and they were the mites living on it.</p>
+                    <p>But Mira believed in dormant things. Her snow globe was dormant until shaken. The spore-lights were dormant in the day. So she began to map the whispers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="journey" class="story-section">
+        <div class="container">
+            <h2 class="section-title">The Descent</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p>The descent was terrifying. She left the familiar glow of the Canopy, abseiling down into the silent, oppressive dark of the sub-levels.</p>
+                    <p>Her biolamp painted swaying shadows as giant, blind insects skittered away. She passed skeletal metros and flooded arcades, the detritus of a lost civilization.</p>
+                    <p>After two days, her filters running low, she found it. Not a machine, but a door. A colossal, circular vault door, unlike any construction she'd seen.</p>
+                    <p>It was made of a dull, non-corroding metal, and at its center was a simple, hand-sized crank. The etching above it was barely legible: <strong>Dawnbreaker Primary Climate Array.</strong></p>
+                    <p>This was the Heart.</p>
+                </div>
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Ancient vault door in ruins" class="story-image">
+                    <div class="image-caption">The Vault Door - Entrance to the Heart of the City</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="heart" class="story-section">
+        <div class="container">
+            <h2 class="section-title">The Heart of the City</h2>
+            <div class="interactive-box">
+                <h3 class="interactive-title"><i class="fas fa-snowflake"></i> Mira's Snow Globe</h3>
+                <p>Shake Mira's most treasured possession - the snow globe she found in the ruins. It reminds her that some things are dormant until awakened.</p>
+                <div class="snowglobe" id="snowglobe">
+                    <div class="snowglobe-content">
+                        <div class="tree"></div>
+                    </div>
+                    <div class="snowglobe-base"></div>
+                </div>
+                <p id="snowglobe-message" style="text-align: center; margin-top: 15px; color: var(--biolight-blue);"></p>
+            </div>
+            
+            <div class="content-wrapper" style="margin-top: 50px;">
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1581822261290-991b38693d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Control room with skeleton and console" class="story-image">
+                    <div class="image-caption">The Control Room - Where the fate of the City awaited decision</div>
+                </div>
+                <div class="text-content">
+                    <p>With all her strength, she turned the crank. Hydraulics hissed, a sound unheard for centuries. The door groaned open.</p>
+                    <p>Inside was a cavernous control center. Banks of black screens lined the walls. And in the center, under a single, dusty shaft of light from a vent miles above, sat a single chair with a skeleton in a faded environmental suit.</p>
+                    <p>In its lap was a notebook. The last entry read:</p>
+                    <blockquote style="border-left: 3px solid var(--rust-red); padding-left: 15px; margin: 20px 0; font-style: italic;">
+                        "The Skyveil is self-sustaining now, a beautiful, terrible mistake. It filters the toxins but blocks the sun. We built this array to disperse it, but the power drain would be catastrophic. It would black out the last refuge for a week... I leave it to you, stranger. The choice is under the glass. To shatter the veil… is to trust the light will return before the dark consumes us all."
+                    </blockquote>
+                    <p>Mira looked from the skeleton to the console. The <strong>"ENGAGE DAWNBREAKER"</strong> button. A week of total blackout. In her world, darkness was not just the absence of light; it was the domain of predators, of cold, of despair.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="choice" class="story-section">
+        <div class="container">
+            <h2 class="section-title">The Choice</h2>
+            <div class="interactive-box">
+                <h3 class="interactive-title"><i class="fas fa-question-circle"></i> What Would You Choose?</h3>
+                <p>Imagine you are Mira. You've found the Dawnbreaker control. Pressing the button would plunge the Canopy into a week of total darkness, with no guarantee the sun would return. Not pressing it means the perpetual twilight continues forever.</p>
+                
+                <button class="button-choice" id="press-button">Press the Button - Risk Everything for Hope</button>
+                <button class="button-choice" id="dont-press">Don't Press It - Preserve the Known Safety</button>
+                
+                <div class="result-box" id="press-result">
+                    <h3 style="color: var(--fungal-glow); margin-bottom: 15px;">You Chose Hope</h3>
+                    <p>Like Mira, you press the button. Nothing happens immediately. You return to the Canopy, and darkness falls. For three agonizing days, there is only blackness and fear. Then, on the fourth day, a pinprick of greyish light appears high above. Then another. The Skyveil is thinning. The sun is returning.</p>
+                    <p><strong>The darkness was the price. The week of terror was the storm inside the snow globe, necessary to clear the sky.</strong></p>
+                    <div style="margin-top: 20px; padding: 10px; background-color: rgba(255,255,200,0.1); border-radius: 5px;">
+                        <i class="fas fa-sun" style="color: gold; margin-right: 10px;"></i>
+                        <span>The beam of sunlight warms your skin for the first time in ten years. You have shaken the globe.</span>
+                    </div>
+                </div>
+                
+                <div class="result-box" id="dont-press-result">
+                    <h3 style="color: var(--skyveil-grey); margin-bottom: 15px;">You Chose Safety</h3>
+                    <p>You leave the button untouched and return to the Canopy. Life continues as it always has - in the gentle, green twilight. The Canopy survives, but each generation grows smaller. The fungal forests spread further. In a century, no one remembers there was ever anything but the Skyveil.</p>
+                    <p><strong>Safety is preserved, but hope is extinguished. The sun remains a fading memory in an old woman's mind.</strong></p>
+                    <div style="margin-top: 20px; padding: 10px; background-color: rgba(59, 76, 92, 0.3); border-radius: 5px;">
+                        <i class="fas fa-cloud" style="color: var(--skyveil-grey); margin-right: 10px;"></i>
+                        <span>The Skyveil continues its gentle reign, and humanity continues its slow, safe decline into twilight.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sun beam effect (hidden by default) -->
+    <div class="sun-beam" id="sun-beam"></div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="quote">"She had shaken the globe. And now, they would all see what was inside."</p>
+                <div style="margin: 30px 0;">
+                    <h3 style="color: var(--old-world-gold); margin-bottom: 15px;">The Dawnbreaker Chronicle</h3>
+                    <p>A story about hope, sacrifice, and the courage to trust in light even when surrounded by darkness.</p>
+                </div>
+                <div class="copyright">
+                    <p>An interactive storytelling experience. Inspired by tales of post-apocalyptic hope and renewal.</p>
+                    <p style="margin-top: 10px;">© 2023 The Dawnbreaker Chronicle | All Rights Reserved</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Snow globe interaction
+        const snowglobe = document.getElementById('snowglobe');
+        const snowglobeMessage = document.getElementById('snowglobe-message');
+        let shakeCount = 0;
+        
+        snowglobe.addEventListener('click', function() {
+            // Add shaking animation
+            this.style.transform = 'scale(1.05)';
+            this.style.transition = 'transform 0.1s';
+            
+            // Create snowflakes
+            createSnowflakes();
+            
+            // Update message based on shake count
+            shakeCount++;
+            const messages = [
+                "The snow swirls inside the glass, a tiny perfect storm.",
+                "Mira wonders if real snow feels cold or warm.",
+                "Some things are dormant until awakened.",
+                "Like the Dawnbreaker, waiting for someone to press the button."
+            ];
+            
+            snowglobeMessage.textContent = messages[Math.min(shakeCount - 1, messages.length - 1)];
+            
+            // Reset transform
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 100);
+        });
+        
+        function createSnowflakes() {
+            const snowglobeContent = document.querySelector('.snowglobe-content');
+            
+            // Remove existing snowflakes
+            const existingFlakes = document.querySelectorAll('.snowflake');
+            existingFlakes.forEach(flake => flake.remove());
+            
+            // Create new snowflakes
+            for (let i = 0; i < 25; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // Random properties
+                const size = Math.random() * 8 + 2;
+                const startX = Math.random() * 180 + 10;
+                const startY = Math.random() * 180 + 10;
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 1;
+                
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                snowflake.style.left = `${startX}px`;
+                snowflake.style.top = `${startY}px`;
+                snowflake.style.opacity = '0.9';
+                snowflake.style.animation = `fall ${duration}s ease-in ${delay}s forwards`;
+                
+                // Add CSS for falling animation
+                if (!document.querySelector('#snowfall-style')) {
+                    const style = document.createElement('style');
+                    style.id = 'snowfall-style';
+                    style.textContent = `
+                        @keyframes fall {
+                            0% { 
+                                transform: translateY(0) rotate(0deg);
+                                opacity: 0.9;
+                            }
+                            100% { 
+                                transform: translateY(150px) rotate(360deg);
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                snowglobeContent.appendChild(snowflake);
+                
+                // Remove snowflake after animation
+                setTimeout(() => {
+                    if (snowflake.parentNode) {
+                        snowflake.remove();
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // Choice buttons interaction
+        const pressButton = document.getElementById('press-button');
+        const dontPressButton = document.getElementById('dont-press');
+        const pressResult = document.getElementById('press-result');
+        const dontPressResult = document.getElementById('dont-press-result');
+        const sunBeam = document.getElementById('sun-beam');
+        
+        pressButton.addEventListener('click', function() {
+            pressResult.style.display = 'block';
+            dontPressResult.style.display = 'none';
+            
+            // Dark mode effect
+            document.body.classList.add('dark-mode');
+            
+            // Show sun beam after delay
+            setTimeout(() => {
+                sunBeam.style.display = 'block';
+                sunBeam.style.height = '100vh';
+                sunBeam.style.transition = 'height 4s ease';
+            }, 3000);
+            
+            // Scroll to result
+            pressResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        
+        dontPressButton.addEventListener('click', function() {
+            dontPressResult.style.display = 'block';
+            pressResult.style.display = 'none';
+            
+            // Remove dark mode if it was activated
+            document.body.classList.remove('dark-mode');
+            sunBeam.style.display = 'none';
+            
+            // Scroll to result
+            dontPressResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active nav link
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.story-section, .hero');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    currentSection = section.getAttribute('id') || 'beginning';
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Initialize with some snowflakes
+        window.addEventListener('load', function() {
+            setTimeout(createSnowflakes, 500);
+        });
+    </script>
+</body>
+</html>
